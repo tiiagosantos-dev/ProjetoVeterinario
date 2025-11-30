@@ -3,9 +3,11 @@ package com.hospitalvet.backend.controller;
 import com.hospitalvet.backend.model.Servico;
 import com.hospitalvet.backend.repository.ServicoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @CrossOrigin(origins = "*")
 @RestController
@@ -16,17 +18,15 @@ public class ServicoController {
     private ServicoRepository servicoRepository;
 
     @GetMapping
-    public List<Servico> listarTodos() {
-        return servicoRepository.findAll();
+    public ResponseEntity<List<Servico>> listarTodos() {
+        List<Servico> servicos = servicoRepository.findAll();
+        return ResponseEntity.ok(servicos);
     }
 
-    @PostMapping
-    public Servico criar(@RequestBody Servico servico) {
-        return servicoRepository.save(servico);
-    }
-
-    @DeleteMapping("/{id}")
-    public void deletar(@PathVariable int id) {
-        servicoRepository.deleteById(id);
+    @GetMapping("/{id}")
+    public ResponseEntity<Servico> obterServicoPorId(@PathVariable Integer id) {
+        Optional<Servico> servico = servicoRepository.findById(id);
+        return servico.map(ResponseEntity::ok)
+                      .orElse(ResponseEntity.notFound().build());
     }
 }

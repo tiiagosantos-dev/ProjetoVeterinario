@@ -18,25 +18,23 @@ public class Animal {
     @Column(name = "historico_saude", columnDefinition = "TEXT")
     private String historicoSaude;
 
-    @Column(name = "historico_visitas", columnDefinition = "TEXT")
-    private String historicoVisitas;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_usuario")
+    private Usuario usuario;
 
-    @Column(name = "id_usuario")
-    private Integer idUsuario;
 
     public Animal() {
     }
 
     public Animal(Integer id, String nome, String especie, String raca, Integer idade,
-                  String historicoSaude, String historicoVisitas, Integer idUsuario) {
+                  String historicoSaude, Usuario usuario) {
         this.id = id;
         this.nome = nome;
         this.especie = especie;
         this.raca = raca;
         this.idade = idade;
         this.historicoSaude = historicoSaude;
-        this.historicoVisitas = historicoVisitas;
-        this.idUsuario = idUsuario;
+        this.usuario = usuario;
     }
 
     // Getters e Setters
@@ -89,19 +87,11 @@ public class Animal {
         this.historicoSaude = historicoSaude;
     }
 
-    public String getHistoricoVisitas() {
-        return historicoVisitas;
+    public Usuario getUsuario() {
+        return usuario;
     }
 
-    public void setHistoricoVisitas(String historicoVisitas) {
-        this.historicoVisitas = historicoVisitas;
-    }
-
-    public Integer getIdUsuario() {
-        return idUsuario;
-    }
-
-    public void setIdUsuario(Integer idUsuario) {
-        this.idUsuario = idUsuario;
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
     }
 }

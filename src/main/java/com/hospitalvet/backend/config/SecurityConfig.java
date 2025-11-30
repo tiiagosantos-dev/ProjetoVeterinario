@@ -13,10 +13,13 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http.csrf(csrf -> csrf.disable())
-        .authorizeHttpRequests(auth -> auth
-            .anyRequest().permitAll()
-        )
-        .formLogin(form -> form.disable());
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(org.springframework.http.HttpMethod.POST, "/usuarios").permitAll()
+                        .requestMatchers(org.springframework.http.HttpMethod.GET, "/servicos", "/servicos/**").permitAll()
+                        .requestMatchers("/", "/index.html", "/style.css").permitAll()
+                        .anyRequest().authenticated()
+                )
+                .httpBasic(org.springframework.security.config.Customizer.withDefaults());
 
         return http.build();
     }

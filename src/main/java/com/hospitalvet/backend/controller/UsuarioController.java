@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -19,22 +20,20 @@ public class UsuarioController {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    
-    @PostMapping("/cadastro")
+    @PostMapping
     public Usuario cadastrarUsuario(@RequestBody Usuario usuario) {
         String senhaCriptografada = passwordEncoder.encode(usuario.getSenha());
         usuario.setSenha(senhaCriptografada);
         return usuarioRepository.save(usuario);
     }
 
-    
-    @PostMapping("/login")
-    public String login(@RequestBody Usuario usuario) {
-        Optional<Usuario> user = usuarioRepository.findByEmail(usuario.getEmail());
-        if (user.isPresent() && passwordEncoder.matches(usuario.getSenha(), user.get().getSenha())) {
-            return "Login realizado com sucesso!";
-        } else {
-            return "Email ou senha inválidos.";
-        }
+    @GetMapping
+    public List<Usuario> listarUsuarios() {
+        return usuarioRepository.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public Optional<Usuario> obterUsuarioPorId(@PathVariable Integer id) {
+        return usuarioRepository.findById(id);
     }
 }
